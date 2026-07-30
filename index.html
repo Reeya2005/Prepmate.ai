@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PrepMate — Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1117;
+    --bg-soft:#171A24;
+    --card:#1A1D29;
+    --line: rgba(255,255,255,0.08);
+    --text:#F1F1F5;
+    --muted:#8B8D9B;
+    --teal:#3ED9A6;
+    --violet:#9B7CF7;
+    --amber:#F2B84B;
+    --danger:#F0705C;
+    --radius:20px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+  html,body{ height:100%; }
+
+  body{
+    font-family:'Inter', sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+    padding:24px;
+  }
+
+  .glow{
+    position:fixed;
+    width:680px; height:680px;
+    border-radius:50%;
+    filter:blur(130px);
+    opacity:0.30;
+    z-index:0;
+    animation:drift 18s ease-in-out infinite alternate;
+  }
+  .glow.g1{ background:var(--violet); top:-240px; left:-180px; }
+  .glow.g2{ background:var(--teal); bottom:-260px; right:-200px; animation-delay:-7s; }
+  .glow.g3{ background:var(--amber); top:40%; left:50%; width:400px; height:400px; opacity:0.10; animation-delay:-3s; }
+
+  @keyframes drift{
+    from{ transform:translate(0,0) scale(1); }
+    to{ transform:translate(46px,34px) scale(1.1); }
+  }
+
+  .bg-grid{
+    position:fixed; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size:44px 44px;
+    mask-image: radial-gradient(circle at center, black 0%, transparent 75%);
+    z-index:0;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:430px;
+  }
+
+  .streak{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    justify-content:center;
+    margin-bottom:28px;
+    opacity:0;
+    animation:riseIn .6s ease forwards;
+  }
+
+  .ring{ position:relative; width:54px; height:54px; }
+  .ring svg{ width:54px; height:54px; transform:rotate(-90deg); }
+  .ring circle{ fill:none; stroke-width:4; }
+  .ring .track{ stroke:rgba(255,255,255,0.08); }
+  .ring .progress{
+    stroke:var(--teal);
+    stroke-linecap:round;
+    stroke-dasharray:145.2;
+    stroke-dashoffset:25;
+    animation:fillring 1.3s .3s ease-out backwards;
+  }
+  @keyframes fillring{
+    from{ stroke-dashoffset:145.2; }
+    to{ stroke-dashoffset:25; }
+  }
+  .ring .num{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:13px;
+  }
+
+  .streak-text{ text-align:left; }
+  .streak-text .n{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:14px;
+  }
+  .streak-text .d{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:1px;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:40px 36px;
+    box-shadow:0 36px 90px rgba(0,0,0,0.55);
+    opacity:0;
+    animation:riseIn .6s .1s ease forwards;
+  }
+
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .logo-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:28px;
+  }
+
+  .logo-mark{
+    width:36px; height:36px;
+    border-radius:10px;
+    background:linear-gradient(135deg, var(--violet), var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:700;
+    font-size:17px;
+    color:#0F1117;
+  }
+
+  .logo-row span{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:19px;
+    letter-spacing:0.2px;
+  }
+
+  .card h1{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:25px;
+    margin-bottom:6px;
+  }
+
+  .card p.lead{
+    font-size:13.5px;
+    color:var(--muted);
+    margin-bottom:28px;
+  }
+
+  .google-btn{
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:12px;
+    border-radius:11px;
+    border:1px solid var(--line);
+    background:rgba(255,255,255,0.03);
+    color:var(--text);
+    font-size:14px;
+    font-weight:500;
+    font-family:'Inter', sans-serif;
+    cursor:pointer;
+    transition:background .15s ease, border-color .15s ease, transform .1s ease;
+    margin-bottom:22px;
+  }
+  .google-btn:hover{ background:rgba(255,255,255,0.07); border-color:rgba(255,255,255,0.18); }
+  .google-btn:active{ transform:scale(0.99); }
+
+  .divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin-bottom:22px;
+    color:var(--muted);
+    font-size:12px;
+  }
+  .divider::before, .divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .field{ margin-bottom:17px; }
+
+  .field label{
+    display:block;
+    font-size:12.5px;
+    font-weight:500;
+    color:var(--muted);
+    margin-bottom:7px;
+  }
+
+  .field-wrap{ position:relative; }
+
+  .field-icon{
+    position:absolute;
+    left:13px; top:50%;
+    transform:translateY(-50%);
+    color:#5C5F6E;
+    display:flex;
+    pointer-events:none;
+  }
+
+  .field input{
+    width:100%;
+    padding:12px 14px 12px 40px;
+    font-size:14.5px;
+    font-family:'Inter', sans-serif;
+    background:var(--bg-soft);
+    border:1.5px solid var(--line);
+    border-radius:11px;
+    color:var(--text);
+    outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
+  }
+
+  .field input::placeholder{ color:#5C5F6E; }
+
+  .field input:focus{
+    border-color:var(--violet);
+    box-shadow:0 0 0 3px rgba(155,124,247,0.18);
+  }
+
+  .field input.invalid{ border-color:var(--danger); }
+
+  .toggle-visibility{
+    position:absolute;
+    right:12px; top:50%;
+    transform:translateY(-50%);
+    background:none; border:none;
+    font-size:12px; font-weight:600;
+    color:var(--muted);
+    cursor:pointer;
+    padding:4px 6px;
+  }
+  .toggle-visibility:hover{ color:var(--text); }
+
+  .row-between{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin:2px 0 22px;
+    font-size:12.5px;
+  }
+
+  .remember{
+    display:flex; align-items:center; gap:7px;
+    color:var(--muted);
+  }
+  .remember input{ accent-color:var(--violet); width:14px; height:14px; }
+
+  .row-between a{
+    color:var(--teal);
+    text-decoration:none;
+    font-weight:500;
+  }
+  .row-between a:hover{ text-decoration:underline; }
+
+  .error-text{
+    font-size:12.5px;
+    color:var(--danger);
+    min-height:16px;
+    margin:-9px 0 10px 2px;
+  }
+
+  button.submit{
+    width:100%;
+    padding:13.5px;
+    border:none;
+    border-radius:11px;
+    background:linear-gradient(135deg, var(--violet), #7C5CE0);
+    color:#fff;
+    font-size:14.5px;
+    font-weight:600;
+    font-family:'Inter', sans-serif;
+    cursor:pointer;
+    display:flex; align-items:center; justify-content:center; gap:8px;
+    transition:filter .15s ease, transform .1s ease, box-shadow .15s ease;
+    box-shadow:0 10px 24px rgba(155,124,247,0.28);
+  }
+  button.submit:hover{ filter:brightness(1.08); box-shadow:0 12px 30px rgba(155,124,247,0.38); }
+  button.submit:active{ transform:scale(0.99); }
+  button.submit:disabled{ opacity:0.6; cursor:not-allowed; box-shadow:none; }
+
+  .spinner{
+    width:14px; height:14px;
+    border:2px solid rgba(255,255,255,0.35);
+    border-top-color:#fff;
+    border-radius:50%;
+    animation:spin .7s linear infinite;
+    display:none;
+  }
+  button.submit.loading .spinner{ display:inline-block; }
+  @keyframes spin{ to{ transform:rotate(360deg); } }
+
+  .status{
+    margin-top:16px;
+    padding:11px 14px;
+    border-radius:10px;
+    font-size:13.5px;
+    text-align:center;
+    display:none;
+  }
+  .status.show{ display:block; }
+  .status.success{ background:rgba(62,217,166,0.12); color:var(--teal); }
+  .status.error{ background:rgba(240,112,92,0.12); color:var(--danger); }
+
+  .footer-note{
+    margin-top:26px;
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .footer-note a{ color:var(--text); font-weight:600; text-decoration:none; }
+  .footer-note a:hover{ text-decoration:underline; }
+
+  @media (prefers-reduced-motion: reduce){
+    .glow, .ring .progress, .spinner, .card, .streak{ animation:none; opacity:1; }
+  }
+
+  @media (max-width:480px){
+    .card{ padding:32px 24px; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--violet);
+    outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+<div class="glow g3"></div>
+<div class="bg-grid"></div>
+
+<div class="wrap">
+
+  <div class="streak">
+    <div class="ring">
+      <svg viewBox="0 0 54 54">
+        <circle class="track" cx="27" cy="27" r="23"></circle>
+        <circle class="progress" cx="27" cy="27" r="23"></circle>
+      </svg>
+      <div class="num">47</div>
+    </div>
+    <div class="streak-text">
+      <div class="n">47-day streak</div>
+      <div class="d">Log in to keep it going</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="logo-row">
+      <div class="logo-mark">P</div>
+      <span>PrepMate</span>
+    </div>
+
+    <h1>Welcome back</h1>
+    <p class="lead">Log in to pick up your prep where you left off.</p>
+
+    <button type="button" class="google-btn" id="googleBtn">
+      <svg width="17" height="17" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6.1 29.6 4 24 4c-7.6 0-14.1 4.3-17.7 10.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.5-5.2l-6.2-5.3C29.3 35.4 26.8 36 24 36c-5.3 0-9.7-3.1-11.3-7.6l-6.5 5C9.8 39.6 16.4 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.2 5.7l6.2 5.3C40.9 36 44 30.6 44 24c0-1.3-.1-2.7-.4-3.5z"/></svg>
+      Continue with Google
+    </button>
+
+    <div class="divider">or continue with email</div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="loginEmail">Email</label>
+        <div class="field-wrap">
+          <span class="field-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11z"/><path d="M4 6l8 6.5L20 6"/></svg>
+          </span>
+          <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="loginPassword">Password</label>
+        <div class="field-wrap">
+          <span class="field-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4.5" y="10.5" width="15" height="9.5" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
+          </span>
+          <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password">
+          <button type="button" class="toggle-visibility" id="toggleBtn" aria-label="Show password">Show</button>
+        </div>
+      </div>
+
+      <div class="error-text" id="errorText"></div>
+
+      <div class="row-between">
+        <label class="remember">
+          <input type="checkbox" id="rememberMe">
+          Remember me
+        </label>
+        <a href="#" id="forgotLink">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="submit" id="loginBtn">
+        <span class="spinner"></span>
+        <span class="btn-text">Log in</span>
+      </button>
+
+      <div class="status" id="statusMsg"></div>
+    </form>
+
+    <p class="footer-note">New here? <a href="#">Create an account</a></p>
+  </div>
+</div>
+
+<script>
+  const API_BASE = "http://localhost:5000";
+
+  const form          = document.getElementById("loginForm");
+  const emailInput    = document.getElementById("loginEmail");
+  const passwordInput = document.getElementById("loginPassword");
+  const toggleBtn      = document.getElementById("toggleBtn");
+  const errorText       = document.getElementById("errorText");
+  const statusMsg         = document.getElementById("statusMsg");
+  const loginBtn            = document.getElementById("loginBtn");
+  const btnText                = loginBtn.querySelector(".btn-text");
+  const googleBtn                 = document.getElementById("googleBtn");
+
+  toggleBtn.addEventListener("click", () => {
+    const isPassword = passwordInput.type === "password";
+    passwordInput.type = isPassword ? "text" : "password";
+    toggleBtn.textContent = isPassword ? "Hide" : "Show";
+    toggleBtn.setAttribute("aria-label", isPassword ? "Hide password" : "Show password");
+  });
+
+  document.getElementById("forgotLink").addEventListener("click", (e) => {
+    e.preventDefault();
+    setStatus("Password reset isn't wired up yet — check back soon.", "error");
+  });
+
+  googleBtn.addEventListener("click", () => {
+    setStatus("Google login isn't connected yet — use email for now.", "error");
+  });
+
+  function validateEmail(email){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function setStatus(message, type){
+    statusMsg.textContent = message;
+    statusMsg.className = "status show " + type;
+  }
+
+  function clearStatus(){
+    statusMsg.className = "status";
+    statusMsg.textContent = "";
+  }
+
+  function setLoading(isLoading){
+    loginBtn.disabled = isLoading;
+    loginBtn.classList.toggle("loading", isLoading);
+    btnText.textContent = isLoading ? "Logging in..." : "Log in";
+  }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    errorText.textContent = "";
+    clearStatus();
+    emailInput.classList.remove("invalid");
+    passwordInput.classList.remove("invalid");
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    if(!email || !password){
+      errorText.textContent = "Email and password are both required.";
+      if(!email) emailInput.classList.add("invalid");
+      if(!password) passwordInput.classList.add("invalid");
+      return;
+    }
+
+    if(!validateEmail(email)){
+      errorText.textContent = "Enter a valid email address.";
+      emailInput.classList.add("invalid");
+      return;
+    }
+
+    setLoading(true);
+
+    try{
+      const res = await fetch(`${API_BASE}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if(res.ok){
+        setStatus(data.message || "Login successful.", "success");
+        // Redirect on success, e.g.:
+        // window.location.href = "/dashboard.html";
+      } else {
+        setStatus(data.message || "Invalid credentials.", "error");
+      }
+    } catch(err){
+      setStatus("Couldn't reach the server. Is it running?", "error");
+    } finally{
+      setLoading(false);
+    }
+  });
+</script>
+
+</body>
+</html>
